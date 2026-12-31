@@ -1,0 +1,67 @@
+[2026-12-29 17:01:24,246]  INFO {server.py:333} webserver stop (restart=False)
+[2026-12-29 17:01:24,998]  INFO {base.py:215} Scheduler started
+[2026-12-29 17:01:25,002]  INFO {base.py:246} Scheduler has been shut down
+Calibre-Web: server started on 127.0.0.1:8083
+Error starting server: Scheduler is not running
+Traceback (most recent call last):
+  File "/srv/stack/venv/lib/python3.14/site-packages/calibreweb/cps/server.py", line 299, in start
+    self._start_tornado()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/srv/stack/venv/lib/python3.14/site-packages/calibreweb/cps/server.py", line 285, in _start_tornado
+    self.wsgiserver.start()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/srv/stack/venv/lib/python3.14/site-packages/tornado/platform/asyncio.py", line 203, in start
+    self.asyncio_loop.run_forever()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/asyncio/base_events.py", line 677, in run_forever
+    self._run_once()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/asyncio/base_events.py", line 2019, in _run_once
+    event_list = self._selector.select(timeout)
+  File "/usr/lib/python3.14/selectors.py", line 452, in select
+    fd_event_list = self._selector.poll(timeout, max_ev)
+  File "/srv/stack/venv/lib/python3.14/site-packages/calibreweb/cps/server.py", line 327, in _killServer
+    self.stop()
+    ~~~~~~~~~^^
+  File "/srv/stack/venv/lib/python3.14/site-packages/calibreweb/cps/server.py", line 334, in stop
+    self.shutdown_scheduler()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/srv/stack/venv/lib/python3.14/site-packages/calibreweb/cps/server.py", line 324, in shutdown_scheduler
+    scheduler.scheduler.shutdown()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/srv/stack/venv/lib/python3.14/site-packages/apscheduler/schedulers/background.py", line 40, in shutdown
+    super().shutdown(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/srv/stack/venv/lib/python3.14/site-packages/apscheduler/schedulers/blocking.py", line 22, in shutdown
+    super().shutdown(wait)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/srv/stack/venv/lib/python3.14/site-packages/apscheduler/schedulers/base.py", line 233, in shutdown
+    raise SchedulerNotRunningError
+apscheduler.schedulers.SchedulerNotRunningError: Scheduler is not running
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/srv/stack/venv/bin/cps", line 6, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/srv/stack/venv/lib/python3.14/site-packages/calibreweb/cps/main.py", line 85, in main
+    success = web_server.start()
+  File "/srv/stack/venv/lib/python3.14/site-packages/calibreweb/cps/server.py", line 303, in start
+    self.stop()
+    ~~~~~~~~~^^
+  File "/srv/stack/venv/lib/python3.14/site-packages/calibreweb/cps/server.py", line 334, in stop
+    self.shutdown_scheduler()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/srv/stack/venv/lib/python3.14/site-packages/calibreweb/cps/server.py", line 324, in shutdown_scheduler
+    scheduler.scheduler.shutdown()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/srv/stack/venv/lib/python3.14/site-packages/apscheduler/schedulers/background.py", line 40, in shutdown
+    super().shutdown(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/srv/stack/venv/lib/python3.14/site-packages/apscheduler/schedulers/blocking.py", line 22, in shutdown
+    super().shutdown(wait)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/srv/stack/venv/lib/python3.14/site-packages/apscheduler/schedulers/base.py", line 233, in shutdown
+    raise SchedulerNotRunningError
+apscheduler.schedulers.SchedulerNotRunningError: Scheduler is not running
