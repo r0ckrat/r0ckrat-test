@@ -68,19 +68,19 @@ Install: `bash ~/setup-calibre-stack.sh`
 - The token is stored in `~/calibre-stack/cloudflared.token` (mode 600). `start-stack.sh` runs cloudflared only if that file exists.
 - Never paste the token into a document or chat. If it was pasted anywhere, delete it there.
 - Public hostnames (Cloudflare dashboard → Tunnels → Public Hostnames):
-  - `books.pensandpixels.com` → type **HTTP**, `127.0.0.1:8083`
-  - `sync.pensandpixels.com` → type **HTTP**, `127.0.0.1:8081`
+  - `books.<your.server.com>` → type **HTTP**, `127.0.0.1:8083`
+  - `sync.<your.server.com>` → type **HTTP**, `127.0.0.1:8081`
 - The services speak plain HTTP. Setting them to HTTPS gives a 503 and "TLS handshake timeout" in the cloudflared log.
 - DNS move to Cloudflare: import the zone file with "Proxy imported DNS records" **unticked**. Then change the nameservers at InMotion.
 
 ## 7. Xteink X4 Pro (XT Licorice, v 1226122601)
 
 **OPDS catalog** (Add catalog):
-- URL: `https://books.pensandpixels.com/opds` (try a trailing slash if it fails)
+- URL: `https://books.<your.server.com>/opds` (try a trailing slash if it fails)
 - Expand "Account and password (optional)" and use the reader account, then tap Test, then Save.
 
 **KOReader Sync:**
-- Sync server: `https://sync.pensandpixels.com`, plus username and password.
+- Sync server: `https://sync.<your.server.com>`, plus username and password.
 - Use **Save account** for an existing user. **Create account** only works while registration is temporarily enabled.
 - Check the typed text carefully. A typo in the server, username or password was the cause of the earlier errors, and small e-ink type makes that easy to miss.
 
@@ -107,7 +107,7 @@ If the device still can't connect, check Cloudflare dashboard → Security → E
 - `/users/auth`, `PUT /syncs/progress` and `GET /syncs/progress/<doc>` need the headers `x-auth-user` and `x-auth-key` (the MD5 hex of the password).
 - Check saved progress:
   ```
-  curl -s https://sync.pensandpixels.com/syncs/progress/BOOKID -H "x-auth-user: USER" -H "x-auth-key: KEY"
+  curl -s https://sync.<your.server.com>/syncs/progress/BOOKID -H "x-auth-user: USER" -H "x-auth-key: KEY"
   ```
 
 ## 9. Syncthing
