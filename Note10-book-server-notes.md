@@ -12,8 +12,8 @@ A home book server on a stock Galaxy Note 10 (no root), using Termux (F-Droid bu
 | cloudflared | Cloudflare Tunnel for remote access | n/a |
 
 Public addresses:
-- `https://books.pensandpixels.com` goes to Calibre-Web.
-- `https://sync.pensandpixels.com` goes to kosync.
+- `https://books.<your-server.com>` goes to Calibre-Web.
+- `https://sync.<your-server.com>` goes to kosync.
 
 ## 2. Path map (Termux vs. Ubuntu)
 
